@@ -1,5 +1,6 @@
 import { useAuthStore } from "@/store/authStore"
 import { AppointmentsForm, Barber, Services } from "@/types/index"
+import { calculateServicesTotal } from "@/utils/calculateServicesTotal"
 import { formatDate } from "@/utils/formatDate"
 import { formatTime } from "@/utils/formatTime"
 import { formatToCordobas } from "@/utils/formatToCordobas"
@@ -139,7 +140,7 @@ const AppointmentMutate = ({ register, barberSelectedComplete, servicesSelectedC
                 </div>
             </FormGroup>
 
-            <p className="mt-5 text-white-500 font-bold text-lg">Total a Pagar: <span className="text-Primary-500 text-2xl">{formatToCordobas(servicesSelectedComplete.reduce((total, service) => total + service.price, 0))}</span> </p>
+            <p className="mt-5 text-white-500 font-bold text-lg">Total a Pagar: <span className="text-Primary-500 text-2xl">{formatToCordobas(calculateServicesTotal(servicesSelectedComplete))}</span> </p>
 
         </>
     )
